@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chronicle Editorial Hub. Subscribe to weekly newsletters and chat with our automated AI Editorial Assistant.">
+  <title>CHRONICLE | Subscription & Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* Page specific styles */
+    .subscribe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    
+    @media (max-width: 992px) {
+      .subscribe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Newsletter Card */
+    .sub-card {
+      padding: 2.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-input {
+      width: 100%;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+    
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    
+    .checkbox-input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+    
+    /* Success Container */
+    .success-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 0;
+      animation: fadeIn var(--transition-normal);
+    }
+    
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+    }
+    
+    /* AI Editorial Chatbot Container */
+    .chat-panel {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      height: 480px;
+    }
+    
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .bot-status {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+    
+    .chat-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding-right: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .message-bubble {
+      max-width: 80%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      animation: messageSlide var(--transition-fast) forwards;
+    }
+    
+    .message-bubble.bot {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+    
+    .message-bubble.user {
+      background: var(--primary-gradient);
+      color: #000;
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+      font-weight: 550;
+    }
+    
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 0.25rem 0.5rem;
+      align-self: flex-start;
+    }
+    
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--text-muted);
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+    
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    
+    .chat-input-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    
+    .chat-input {
+      flex-grow: 1;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1rem;
+      outline: none;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+    
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+    
+    @keyframes messageSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="nav-logo">
+        CHRONICLE<span class="logo-dot"></span>
+      </a>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="composer.html">Write</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="subscribe.html" class="active">Subscribe</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-btn" id="theme-toggle" aria-label="Toggle Theme Mode">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container" style="padding-top: 130px; min-height: 85vh;">
+    <!-- Headline Section -->
+    <div style="margin-bottom: 2.5rem;" class="reveal">
+      <span class="badge badge-primary">Editorial Hub</span>
+      <h1 style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 850; margin-top: 0.5rem;">Join the Chronicle</h1>
+      <p style="color: var(--text-secondary); font-size: 1rem;">Unlock premium newsletters, and chat with our automated AI assistant.</p>
+    </div>
+
+    <!-- Split Grid Workspace -->
+    <div class="subscribe-grid">
+      
+      <!-- Newsletter subscription form -->
+      <section class="glass-card sub-card reveal reveal-delay-1">
+        <div id="subscription-form-wrap">
+          <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem;">Weekly Dispatch</h2>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.75rem;">Get deep dives into tech interfaces, synaptic networks, and post-silicon logistics directly in your inbox.</p>
+          
+          <form id="subscribe-form" novalidate>
+            <div class="form-group">
+              <label for="sub-name" class="form-label">Full Name</label>
+              <input type="text" id="sub-name" class="form-input" placeholder="e.g. John Doe" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="sub-email" class="form-label">Email Address</label>
+              <input type="email" id="sub-email" class="form-input" placeholder="e.g. operator@domain.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Topics of Interest</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" class="checkbox-input" value="design" checked>
+                  Design & UX
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" class="checkbox-input" value="tech" checked>
+                  Neural Tech
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" class="checkbox-input" value="coding" checked>
+                  Matrix Coding
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" class="checkbox-input" value="future" checked>
+                  Logistics & Future
+                </label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem; margin-top: 0.5rem;">
+              Subscribe to Dispatch
+            </button>
+          </form>
+        </div>
+        
+        <!-- Subscription Success View -->
+        <div id="subscription-success" class="success-container">
+          <div class="success-icon">✓</div>
+          <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Telemetry Hooked!</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; max-width: 320px; margin-bottom: 1.5rem;">
+            Welcome, <strong id="success-user-name">Operator</strong>. You have successfully subscribed to Chronicle Dispatch. Look out for transmission frequencies soon!
+          </p>
+          <button id="sub-reset-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.8rem;">
+            Subscribe Another Email
+          </button>
+        </div>
+      </section>
+      
+      <!-- AI Editorial Assistant -->
+      <section class="glass-card chat-panel reveal reveal-delay-2">
+        <div class="chat-header">
+          <div class="bot-status"></div>
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1rem; font-weight: 800; line-height: 1.2;">Chronicle Assistant</h3>
+            <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">AI Editorial Support • Active</span>
+          </div>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <!-- Initial bot welcome message -->
+          <div class="message-bubble bot">
+            Welcome, Operator. I am the Chronicle AI Editorial Assistant. You can ask me about our <strong>writing schedule</strong>, <strong>sponsorships</strong>, <strong>coding guides</strong>, or how to <strong>submit a guest article</strong>.
+          </div>
+        </div>
+        
+        <form id="chat-input-form" class="chat-input-form">
+          <input type="text" id="chat-input" class="chat-input" placeholder="Type a message or try 'schedule', 'sponsor'..." required autocomplete="off">
+          <button type="submit" class="btn btn-primary" style="padding: 0 1.25rem; border-radius: var(--radius-sm); font-size: 0.85rem;">Send</button>
+        </form>
+      </section>
+      
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/subscribe.js"></script>
+</body>
+</html>

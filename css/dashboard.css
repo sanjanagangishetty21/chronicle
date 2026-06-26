@@ -1,0 +1,274 @@
+/* --- Dashboard Workspace Layout --- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-card-label {
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.stat-card-value {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 850;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-card-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.text-success { color: var(--success); }
+.text-warning { color: var(--primary); }
+
+/* Grid split: Chart + Tickets */
+.dashboard-split-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 750;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Expenditure/Reads Chart Viewport */
+.chart-panel {
+  padding: 2rem;
+}
+
+.chart-viewport {
+  width: 100%;
+  height: 250px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SVG Chart lines styles */
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+}
+
+.chart-grid-line {
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.chart-data-path {
+  stroke: var(--primary);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.2));
+}
+
+.chart-fill-path {
+  fill: url(#chartGlowGrad);
+  opacity: 0.15;
+}
+
+.chart-data-point {
+  fill: var(--primary);
+  stroke: var(--bg-secondary);
+  stroke-width: 2.5;
+  cursor: pointer;
+  transition: r var(--transition-fast);
+}
+
+.chart-data-point:hover {
+  r: 7;
+}
+
+.chart-axis-text {
+  font-size: 9px;
+  fill: var(--text-muted);
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+/* Support Outlines Tickets Panel */
+.tickets-panel {
+  padding: 2rem;
+  height: 100%;
+  min-height: 332px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tickets-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-input-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ticket-input {
+  flex-grow: 1;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.ticket-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.ticket-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ticket-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.ticket-item.completed {
+  border-color: transparent;
+  opacity: 0.6;
+}
+
+.ticket-item-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  user-select: none;
+  flex-grow: 1;
+  margin-right: 0.5rem;
+}
+
+.ticket-item.completed .ticket-item-label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.ticket-check {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+
+.ticket-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  padding: 0.15rem;
+  display: flex;
+  align-items: center;
+}
+
+.ticket-delete:hover {
+  color: var(--danger);
+}
+
+/* Empty support state */
+.ticket-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Order logs table panel */
+.logs-panel {
+  padding: 2rem;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.logs-table th {
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 750;
+  font-family: var(--font-display);
+}
+
+.logs-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.logs-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.01);
+  color: var(--text-primary);
+}
+
+/* --- Responsive Dashboard Layouts --- */
+@media (max-width: 992px) {
+  .dashboard-split-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chronicle Author Dashboard. Track publication metrics, visualize monthly readership via SVG trends charts, and manage writing checklists.">
+  <title>CHRONICLE | Author Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo" id="nav-logo">
+        CHRONICLE<span class="logo-dot"></span>
+      </a>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="composer.html">Write</a></li>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="subscribe.html">Subscribe</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="theme-btn" id="theme-toggle" aria-label="Toggle Theme Mode">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Workspace Container -->
+  <main class="container" style="padding-top: 130px; min-height: 85vh;">
+    <!-- Headline Section -->
+    <div style="margin-bottom: 2.5rem;" class="reveal">
+      <span class="badge badge-primary">Publisher Suite</span>
+      <h1 style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 850; margin-top: 0.5rem;">Author Workspace</h1>
+      <p style="color: var(--text-secondary); font-size: 1rem;">Track reader engagements, likes indices, and outline drafting schedules.</p>
+    </div>
+
+    <!-- Quick Stats Cards Row -->
+    <div class="stats-row reveal reveal-delay-1">
+      <div class="glass-card stat-card">
+        <div class="stat-card-label">Articles Published</div>
+        <div class="stat-card-value" id="stats-articles">0</div>
+        <div class="stat-card-sub text-success" id="stats-articles-type">Main feed database</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-card-label">Aggregated Likes</div>
+        <div class="stat-card-value" id="stats-likes">0</div>
+        <div class="stat-card-sub" id="stats-likes-avg">0 likes per article avg</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-card-label">Outlines Checked</div>
+        <div class="stat-card-value" id="stats-tickets">0</div>
+        <div class="stat-card-sub text-warning" id="stats-tickets-ratio">0% Completion ratio</div>
+      </div>
+    </div>
+
+    <!-- Analytics Chart & Support Split -->
+    <div class="dashboard-split-grid">
+      <!-- Left side: SVG Readers trend chart -->
+      <section class="glass-card chart-panel reveal reveal-delay-2">
+        <h3 class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Readership Trend Chart (Page Views)
+        </h3>
+        <div class="chart-viewport" id="chart-viewport">
+          <!-- Plotted dynamically in JS -->
+        </div>
+      </section>
+
+      <!-- Right side: Content Outlines Task Checklist -->
+      <aside class="glass-card tickets-panel reveal reveal-delay-3">
+        <div class="tickets-panel-header">
+          <h3 class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              <line x1="12" y1="11" x2="12" y2="17"></line>
+              <line x1="9" y1="14" x2="15" y2="14"></line>
+            </svg>
+            Draft Outlines Checklist
+          </h3>
+          <button class="btn btn-secondary" id="clear-tickets-btn" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; border-radius: var(--radius-sm);">
+            Clear Done
+          </button>
+        </div>
+
+        <form id="ticket-form" class="ticket-input-form" style="margin-bottom: 1.25rem;">
+          <input type="text" id="ticket-input" class="ticket-input" placeholder="Add draft topic outline..." required maxlength="80">
+          <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem;">Add</button>
+        </form>
+
+        <ul class="ticket-list" id="ticket-list">
+          <!-- Populated in JS -->
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Article logs log table -->
+    <section class="glass-card logs-panel reveal">
+      <h3 class="panel-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="9" y1="9" x2="15" y2="9"></line>
+          <line x1="9" y1="13" x2="15" y2="13"></line>
+          <line x1="9" y1="17" x2="15" y2="17"></line>
+        </svg>
+        Article Publishing Logs
+      </h3>
+      <div class="table-container">
+        <table class="logs-table">
+          <thead>
+            <tr>
+              <th>Article ID</th>
+              <th>Publish Date</th>
+              <th>Topic & Category Description</th>
+              <th>Likes</th>
+              <th>Comments Count</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody">
+            <!-- Populated in JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
